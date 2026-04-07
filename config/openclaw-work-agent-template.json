@@ -1,0 +1,12 @@
+{
+  "slash_commands": {
+    "work-agent": {
+      "description": "切换到工作智能体模式",
+      "trigger": "/work-agent",
+      "action": "switch_system_prompt",
+      "system_prompt_file": "./CLAUDE.md",
+      "model": "longcat/LongCat-Flash-Chat",
+      "response_template": "✅ 已切换到工作智能体模式\n工作智能体: 您好！我是您的工作智能体，请告诉我您需要处理什么工作任务？"
+    }
+  }
+}

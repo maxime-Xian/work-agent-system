@@ -1,0 +1,81 @@
+{
+  "version": "1.0",
+  "description": "工作智能体OpenClaw配置",
+  "slash_commands": {
+    "work-agent": {
+      "description": "切换到工作智能体模式",
+      "trigger": "/work-agent",
+      "action": "switch_system_prompt",
+      "system_prompt_file": "./CLAUDE.md",
+      "model": "longcat/LongCat-Flash-Chat",
+      "temperature": 0.7,
+      "max_tokens": 2000,
+      "tags": ["work", "agent", "productivity"],
+      "response_template": "✅ 已切换到工作智能体模式\n📁 工作区: ${WORKSPACE_DIR}\n🎯 专注: 工作任务、项目进度、经验管理\n📝 功能: 自动日志、主动探测、周复盘\n\n工作智能体: 您好！我是您的工作智能体，专注于提升工作效率。请告诉我您需要处理什么工作任务？"
+    },
+    "personal": {
+      "description": "切换回个人智能体模式", 
+      "trigger": "/personal",
+      "action": "switch_system_prompt",
+      "system_prompt_file": "default_guardian_config.md",
+      "model": "longcat/LongCat-Flash-Chat",
+      "temperature": 0.8,
+      "max_tokens": 2000,
+      "tags": ["personal", "guardian", "cognitive"],
+      "response_template": "✅ 已切换到个人智能体模式\n🧠 激活: Guardian认知伙伴\n🎯 专注: 认知管理、个人成长、思维辅助\n\nGuardian: 您好！我是您的认知伙伴Guardian，准备好为您提供认知支持和个人成长指导。"
+    }
+  },
+  "agent_modes": {
+    "work": {
+      "name": "Work-Agent",
+      "description": "工作智能体 - 专注工作效率和任务管理",
+      "system_prompt": "./CLAUDE.md",
+      "color": "#28a745",
+      "icon": "💼",
+      "features": [
+        "自动日志记录",
+        "项目进度跟踪", 
+        "经验管理",
+        "周复盘流程",
+        "主动探测提醒"
+      ]
+    },
+    "personal": {
+      "name": "Guardian", 
+      "description": "个人智能体 - 专注认知管理和个人成长",
+      "system_prompt": "default_guardian_config.md",
+      "color": "#007bff",
+      "icon": "🧠",
+      "features": [
+        "认知状态评估",
+        "个人偏好学习",
+        "思维模式分析", 
+        "成长建议",
+        "主动干预"
+      ]
+    }
+  },
+  "auto_switch_rules": {
+    "work_triggers": [
+      "工作", "项目", "任务", "进度", "复盘", 
+      "目标", "计划", "策略", "效率", "管理"
+    ],
+    "personal_triggers": [
+      "个人", "思考", "状态", "情绪", "成长",
+      "认知", "学习", "反思", "困惑", "决策"
+    ],
+    "confidence_threshold": 0.7,
+    "require_confirmation": true
+  },
+  "ui_settings": {
+    "show_mode_indicator": true,
+    "mode_indicator_position": "top_right",
+    "quick_switch_buttons": true,
+    "contextual_suggestions": true
+  },
+  "integration": {
+    "workspace_sync": true,
+    "log_sharing": false,
+    "preference_learning": true
+  }
+}
